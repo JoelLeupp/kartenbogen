@@ -9,7 +9,7 @@ import platformdirs
 from PySide6.QtCore import QLibraryInfo, QLocale, QTranslator
 from PySide6.QtWidgets import QApplication
 
-from kartenbogen import __version__
+from kartenbogen import __version__, selftest
 from kartenbogen.storage.app_config import AppConfig, load_config, save_config
 from kartenbogen.storage.library import Library, LibraryError
 from kartenbogen.ui import texts, theme
@@ -76,8 +76,11 @@ def main() -> int:
     if "--version" in sys.argv:
         print(__version__)
         return 0
-    _start_log()
     app = create_app(sys.argv)
+    if "--self-test" in sys.argv:
+        selftest.run()
+        return 0
+    _start_log()
     config = load_config()
     library = _open_library(config)
     if library is None:

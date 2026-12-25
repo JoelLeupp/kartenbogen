@@ -9,7 +9,7 @@ from PySide6.QtGui import QFontDatabase, QMouseEvent
 from PySide6.QtPrintSupport import QPrinter
 from synthetic import add_white_card, white_page
 
-from kartenbogen import service
+from kartenbogen import selftest, service
 from kartenbogen.core.formats import default_card_formats
 from kartenbogen.core.geometry import corners
 from kartenbogen.core.models import MarkStyle, PageStatus, SheetSettings
@@ -274,3 +274,7 @@ def test_config_round_trip():
 def test_page_picture_exists_after_import(library, scan_file):
     scan, _ = service.import_scan(library, scan_file)
     assert service.page_picture(library, scan, scan.pages[0]).exists()
+
+
+def test_self_test_of_the_packages(qapp):
+    selftest.run()
