@@ -5,12 +5,37 @@ import json
 import os
 import re
 import tempfile
+import time
 import unicodedata
+from collections.abc import Callable
 from pathlib import Path
 
 from pydantic import BaseModel
 
 _UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
+
+
+def _patiently(action: Callable[[], object]) -> None:
+    """Repeat an action for a moment while another program or thread has the file open.
+
+    Windows refuses to replace or delete open files. Virus scanners and previews
+    open new files for a short time.
+    """
+    for pause in (0.02, 0.05, 0.1, 0.2, 0.4, 0.8):
+        try:
+            action()
+            return
+        except PermissionError:
+            time.sleep(pause)
+    action()
+
+
+def replace_file(source: Path, target: Path) -> None:
+    _patiently(lambda: os.replace(source, target))
+
+
+def delete_file(path: Path) -> None:
+    _patiently(lambda: path.unlink(missing_ok=True))
 
 
 def write_bytes_atomic(path: Path, data: bytes) -> None:
@@ -26,9 +51,9 @@ def write_bytes_atomic(path: Path, data: bytes) -> None:
         # mkstemp creates private files; the library may be shared.
         if os.name == "posix":
             temporary.chmod(0o644)
-        os.replace(temporary, path)
+        replace_file(temporary, path)
     except BaseException:
-        temporary.unlink(missing_ok=True)
+        delete_file(temporary)
         raise
 
 

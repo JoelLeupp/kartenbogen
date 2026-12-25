@@ -62,6 +62,23 @@ def test_interrupted_write_keeps_the_old_file(library, monkeypatch):
     assert not list(path.parent.glob(".tmp-*"))
 
 
+def test_replacing_waits_for_an_open_file(tmp_path, monkeypatch):
+    path = tmp_path / "a.txt"
+    path.write_bytes(b"old")
+    attempts = []
+    replace = os.replace
+
+    def busy_twice(source, target):
+        attempts.append(target)
+        if len(attempts) < 3:
+            raise PermissionError
+        replace(source, target)
+
+    monkeypatch.setattr(files.os, "replace", busy_twice)
+    files.write_bytes_atomic(path, b"new")
+    assert path.read_bytes() == b"new"
+
+
 def test_label_for_many_cards_and_rename_merges(library):
     cards = add(library, 20)
     library.add_label("floral")

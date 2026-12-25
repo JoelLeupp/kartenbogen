@@ -23,7 +23,9 @@ from pydantic import ValidationError
 from kartenbogen.core.formats import CUSTOM_FOLDER, default_card_formats, find_format
 from kartenbogen.core.models import Card, CardFormat, CardSource, LibraryData, Scan
 from kartenbogen.storage.files import (
+    delete_file,
     read_json,
+    replace_file,
     sha256_of,
     slugify,
     unique_path,
@@ -171,9 +173,9 @@ class Library:
                     raise OSError(f"{source.name} changed while it was copied")
                 if os.name == "posix":
                     temporary.chmod(0o644)
-                os.replace(temporary, target)
+                replace_file(temporary, target)
             except BaseException:
-                temporary.unlink(missing_ok=True)
+                delete_file(temporary)
                 raise
             return Scan(file=target.name, name=source.stem, sha256=digest), True
 
@@ -181,7 +183,7 @@ class Library:
         """Remove the copy of a scan that turned out to be unreadable."""
         with self._lock:
             if scan.id not in self.scans:
-                self.scan_path(scan).unlink(missing_ok=True)
+                delete_file(self.scan_path(scan))
 
     def save_scan(self, scan: Scan) -> None:
         with self._lock:
@@ -246,7 +248,7 @@ class Library:
             card.size_mm = size_mm
             card.dpi = round(dpi, 1)
             self.save_card(card)
-            self.thumbnail_path(card).unlink(missing_ok=True)
+            delete_file(self.thumbnail_path(card))
 
     def save_card(self, card: Card) -> None:
         with self._lock:
@@ -264,11 +266,11 @@ class Library:
             image = self.image_path(card)
             target = unique_path(self.root / TRASH, image.stem, image.suffix)
             target.parent.mkdir(exist_ok=True)
-            os.replace(image, target)
-            image.with_suffix(".json").unlink(missing_ok=True)
+            replace_file(image, target)
+            delete_file(image.with_suffix(".json"))
             trashed = card.model_copy(update={"image": target.name})
             write_json(target.with_suffix(".json"), trashed)
-            self.thumbnail_path(card).unlink(missing_ok=True)
+            delete_file(self.thumbnail_path(card))
             del self.cards[card.id]
             del self._folders[card.id]
             for scan in self.scans.values():
