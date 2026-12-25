@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kartenbogen
+Comment=Karten zuschneiden und auf Druckbogen anordnen
+Exec=kartenbogen
+Icon=kartenbogen
+Terminal=false
+Categories=Graphics;
+StartupWMClass=kartenbogen
