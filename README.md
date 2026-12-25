@@ -1,6 +1,6 @@
 # Kartenbogen
 
-Lokale Desktop-App für handgemalte Postkarten und Lesezeichen: Scans zuschneiden, Karten mit Labels ordnen und platzsparend auf einem Druckbogen anordnen.
+Lokale App für handgemalte Postkarten und Lesezeichen: Scans zuschneiden, Karten mit Labels ordnen und platzsparend auf einem Druckbogen anordnen.
 
 ![Karten nach Label, Druckbogen und Einstellungen](doc/bilder/karten-und-bogen.jpg)
 
@@ -47,6 +47,16 @@ Nötig ist ein System ab etwa 2022, zum Beispiel Ubuntu 22.04.
 2. In den Eigenschaften der Datei das Ausführen erlauben, oder im Terminal: `chmod +x Kartenbogen-*-Linux.AppImage`
 3. Doppelklicken. Meldet das System, dass FUSE fehlt, hilft `./Kartenbogen-*-Linux.AppImage --appimage-extract-and-run`.
 
+### Android
+
+Nötig ist Android 10 oder neuer. Die Handy-Version ist eine eigene App mit denselben Funktionen, aber ohne Eingangsordner und TIFF-Dateien.
+
+1. Auf dem Handy unter [Releases](https://github.com/JoelLeupp/kartenbogen/releases) die neuste Version «Kartenbogen für Android» öffnen und die Datei `Kartenbogen-…-Android.apk` herunterladen.
+2. Die Datei öffnen. Beim ersten Mal fragt Android, ob der Browser Apps installieren darf. Das einmal erlauben und zurückgehen.
+3. Auf «Installieren» tippen. Warnt Google Play Protect vor einer unbekannten App, «Weitere Details» und dann «Trotzdem installieren» wählen.
+
+Eine neue Version installierst du genauso über die alte, die Karten bleiben erhalten. Beim Deinstallieren werden sie gelöscht. Sichere sie vorher unter «Bogen» mit «Alles sichern». Der Ordner in der ZIP-Datei lässt sich auf dem Computer als Kartenordner öffnen.
+
 ## So geht es
 
 1. **Einrichten:** Beim ersten Start wählst du den Ordner für deine Karten.
@@ -86,6 +96,8 @@ uv run kartenbogen
 ```
 
 Prüfungen: `uv run ruff check . && uv run pytest`
+
+Die Handy-Version liegt im Ordner [mobile](mobile/README.md).
 
 ## Dokumentation
 

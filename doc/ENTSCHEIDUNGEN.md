@@ -8,7 +8,7 @@ Stand: 25. Dezember 2026. Technische Einzelheiten stehen im [Umsetzungsplan](PLA
 | --- | --- |
 | Name | kartenbogen |
 | Sprache | Code auf Englisch, App und Beschreibung auf Deutsch |
-| Plattformen | Linux, Windows und Mac, einfach zu installieren |
+| Plattformen | Linux, Windows und Mac, einfach zu installieren; dazu eine Version für Android |
 | Betrieb | Vorerst nur lokal, alles in Dateien, Speicherordner frei wählbar |
 | Kartenmasse | Format wählen oder Masse in cm eingeben |
 | Papier | Papierformat frei wählbar, zum Beispiel A4 oder A3 |
@@ -37,6 +37,18 @@ Stand: 25. Dezember 2026. Technische Einzelheiten stehen im [Umsetzungsplan](PLA
 | Pakete | Setup, DMG und AppImage, ohne Signatur, zuerst als Entwurf eines Releases | Veröffentlicht wird erst nach einem Test |
 | Lizenz | MIT | Einfach und offen |
 | Originalkunst | Original-Scans kommen nie ins Repository, nur Entwurfsbilder in Bildschirmauflösung | Das Repository ist öffentlich |
+
+## Handy-Version
+
+| Thema | Entscheidung | Grund |
+| --- | --- | --- |
+| Aufbau | Eigene App im Ordner `mobile/`: Oberfläche in TypeScript, darum herum eine kleine Android-App in Java | PySide6 ist auf Android schwer zu bauen und nicht für kleine Bildschirme gemacht |
+| Bedienung | Werkbank auf drei Bereiche verteilt: Karten, Zuschneiden, Bogen | Vier Spalten haben auf dem Handy keinen Platz |
+| Logik | Erkennung, Anordnung und Schnittzeichen aus der Desktop-App übertragen, mit denselben Tests | Beide Versionen sollen gleich arbeiten; Änderungen immer in beiden machen |
+| Dateien | Gleicher Aufbau des Kartenordners, im privaten Speicher der App | Eine Sicherung vom Handy lässt sich auf dem Computer öffnen |
+| Internet | Die App verlangt keine Berechtigung dafür | Bilder können das Handy nur verlassen, wenn man sie selbst teilt oder speichert |
+| Verteilung | APK unter «Releases», nicht im Play Store | Sofort testbar, ohne Entwicklerkonto |
+| Signatur | Eigener Schlüssel ausserhalb des Repositorys | Nur damit lassen sich neue Versionen über die alte installieren |
 
 ## Noch offen
 
