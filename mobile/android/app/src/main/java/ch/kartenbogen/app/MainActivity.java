@@ -317,21 +317,23 @@ public final class MainActivity extends Activity {
     }
 
     private final class Client extends WebViewClient {
+        private final WebViewAssetLoader.AssetsPathHandler assets =
+                new WebViewAssetLoader.AssetsPathHandler(MainActivity.this);
         private final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
-                .addPathHandler("/app/", new WebViewAssetLoader.AssetsPathHandler(MainActivity.this) {
-                    @Override
-                    public WebResourceResponse handle(String path) {
-                        WebResourceResponse response = super.handle("app/" + path);
-                        // Module workers are refused without the exact type.
-                        if (response != null && path.endsWith("js")) response.setMimeType("text/javascript");
-                        if (response != null && path.endsWith(".wasm")) response.setMimeType("application/wasm");
-                        return response;
-                    }
-                })
+                .addPathHandler("/app/", this::openAsset)
                 .addPathHandler("/files/",
                         new WebViewAssetLoader.InternalStoragePathHandler(MainActivity.this, files.root))
                 .addPathHandler("/shared/", MainActivity.this::openShared)
                 .build();
+
+        private WebResourceResponse openAsset(String path) {
+            WebResourceResponse response = assets.handle("app/" + path);
+            if (response == null) return null;
+            // Module workers are refused without the exact type.
+            if (path.endsWith("js")) response.setMimeType("text/javascript");
+            if (path.endsWith(".wasm")) response.setMimeType("application/wasm");
+            return response;
+        }
 
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
