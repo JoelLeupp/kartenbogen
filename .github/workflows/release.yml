@@ -1,7 +1,7 @@
 name: Release
 
-# Builds the packages. For a tag like v0.1.0 they are attached to a draft
-# release, which the owner checks and publishes by hand.
+# Builds the packages. For a tag like v0.1.0 they are attached to its release.
+# If there is none yet, a draft is created for the owner to check and publish.
 on:
   push:
     tags: ["v*"]
@@ -94,7 +94,7 @@ jobs:
             dist/*.dmg
           if-no-files-found: error
 
-  draft:
+  attach:
     if: startsWith(github.ref, 'refs/tags/')
     needs: build
     runs-on: ubuntu-latest
@@ -105,11 +105,13 @@ jobs:
         with:
           path: packages
           merge-multiple: true
-      - name: Create a draft release
+      - name: Attach the packages to the release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$GITHUB_REF_NAME" packages/* --draft \
-            --title "Kartenbogen ${GITHUB_REF_NAME#v}" \
-            --notes "Installation: siehe README."
+          # The release exists already if the tag was created on the website.
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
+              --title "Kartenbogen ${GITHUB_REF_NAME#v}" --notes "Installation: siehe README."
+          gh release upload "$GITHUB_REF_NAME" packages/* --clobber
