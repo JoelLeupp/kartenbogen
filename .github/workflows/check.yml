@@ -3,6 +3,8 @@ name: Check
 on:
   push:
     branches: [main]
+    # Texts and pictures do not need the scarce Mac runners.
+    paths-ignore: ["doc/**", "*.md"]
   pull_request:
 
 permissions:
