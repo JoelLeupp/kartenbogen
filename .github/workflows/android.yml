@@ -31,7 +31,7 @@ jobs:
         run: test "$GITHUB_REF_NAME" = "android-v$(node -p 'require("./package.json").version')"
       - name: Build the packages
         working-directory: mobile/android
-        run: ./gradlew --no-daemon assembleRelease assembleDebug assembleDebugAndroidTest
+        run: JAVA_HOME="$JAVA_HOME_21_X64" ./gradlew --no-daemon assembleRelease assembleDebug assembleDebugAndroidTest
       - uses: actions/upload-artifact@v7
         with:
           name: apk
