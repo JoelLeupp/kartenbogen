@@ -35,6 +35,7 @@ Stand: 25. Dezember 2026. Technische Einzelheiten stehen im [Umsetzungsplan](PLA
 | Bogen füllen | Zuerst alle gewählten Karten gleich oft, dann möglichst viel Fläche | Sonst würde nur das dichteste Format gedruckt |
 | Beschnitt | Bildrand spiegeln | Neben der Karte zeigt der Scan nur den Scannerdeckel |
 | Pakete | Setup, DMG und AppImage, ohne Signatur, zuerst als Entwurf eines Releases | Veröffentlicht wird erst nach einem Test |
+| Prüfung ohne freien Mac-Rechner | Startet von selbst neu, höchstens viermal | GitHub bricht sie nach 15 Minuten Warten ab, obwohl kein Test gescheitert ist |
 | Macs mit Intel-Prozessor | Kein Paket | `pikepdf` gibt es dort nicht fertig, Homebrew unterstützt diese Macs nicht mehr |
 | Lizenz | MIT | Einfach und offen |
 | Originalkunst | Original-Scans kommen nie ins Repository, nur Entwurfsbilder in Bildschirmauflösung | Das Repository ist öffentlich |

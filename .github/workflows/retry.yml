@@ -1,0 +1,30 @@
+name: Retry
+
+# GitHub cancels a job that gets no runner within 15 minutes, which happens with
+# the scarce Mac runners. Start such a check again. A check in which any step
+# has run is left alone, so that real failures stay visible.
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    if: >-
+      github.event.workflow_run.conclusion != 'success' &&
+      github.event.workflow_run.run_attempt < 5
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}
+    steps:
+      - run: |
+          jobs=$(gh api "$RUN/jobs" --jq '[.jobs[] | select(.conclusion != "success")]')
+          echo "$jobs" | jq -r '.[] | "\(.name): \(.conclusion), \(.steps | length) steps"'
+          if echo "$jobs" | jq -e 'length > 0 and all(.steps | length == 0)' > /dev/null; then
+            gh api -X POST "$RUN/rerun-failed-jobs"
+          fi
