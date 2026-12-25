@@ -316,4 +316,5 @@ class Library:
         self.save_data()
 
     def cards_sorted(self) -> list[Card]:
-        return sorted(self.cards.values(), key=lambda card: (card.created, card.title))
+        with self._lock:
+            return sorted(self.cards.values(), key=lambda card: (card.created, card.title))
