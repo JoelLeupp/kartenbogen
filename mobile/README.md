@@ -26,6 +26,6 @@ cd android && ./gradlew assembleDebug
 ## Neue Version veröffentlichen
 
 1. `version` in `package.json` erhöhen.
-2. Auf GitHub ein Release mit einem Tag wie `android-v0.1.0` anlegen. GitHub prüft die App auf einem simulierten Handy und hängt `unsigned.apk` und Bilder des Probelaufs (`pictures.zip`) an.
-3. Die Datei mit `apksigner` signieren, immer mit demselben Schlüssel. Er gehört nicht ins Repository.
-4. Im Release beide Dateien durch die signierte Datei `Kartenbogen-<Version>-Android.apk` ersetzen.
+2. Auf GitHub ein Release mit einem Tag wie `android-v0.1.0` anlegen. GitHub prüft die App auf einem simulierten Handy, signiert sie und hängt die Datei `Kartenbogen-<Version>-Android.apk` an.
+
+Der Schlüssel liegt auf GitHub im Secret `ANDROID_SIGNING`: in der ersten Zeile das Passwort, danach die Schlüsseldatei als Base64. Es muss immer derselbe Schlüssel sein, sonst lässt sich eine neue Version nicht über die alte installieren.

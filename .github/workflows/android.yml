@@ -1,8 +1,9 @@
 name: Android
 
-# Checks the phone version in mobile/. For a tag like android-v0.1.0 the unsigned
-# package is also attached to its release, or to a new draft. The owner of the
-# key signs it, so that every version can be installed over the one before.
+# Checks the phone version in mobile/. For a tag like android-v0.1.0 the signed
+# package is also attached to its release, or to a new draft. The key is in the
+# secret ANDROID_SIGNING: the password in the first line, then the keystore in
+# base64. Without the secret the package stays unsigned and cannot be installed.
 on:
   push:
     branches: [main, "claude/**"]
@@ -103,15 +104,29 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: files
-      - name: Attach the files to the release
+      - name: Sign the package
+        env:
+          SIGNING: ${{ secrets.ANDROID_SIGNING }}
+        run: |
+          mkdir release
+          unsigned="$(find files -name '*release-unsigned.apk')"
+          if [ -z "$SIGNING" ]; then
+            echo "::warning::The secret ANDROID_SIGNING is missing, the package is not signed."
+            mv "$unsigned" release/unsigned.apk
+            exit 0
+          fi
+          export PASSWORD="$(head -n 1 <<< "$SIGNING" | tr -d '\r ')"
+          tail -n +2 <<< "$SIGNING" | base64 --decode --ignore-garbage > key.jks
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks key.jks --ks-key-alias kartenbogen \
+            --ks-pass env:PASSWORD --out "release/Kartenbogen-${GITHUB_REF_NAME#android-v}-Android.apk" "$unsigned"
+          rm key.jks
+      - name: Attach the package to the release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          mv "$(find files -name '*release-unsigned.apk')" unsigned.apk
-          zip -qrj pictures.zip files/bilder
           # The release exists already if the tag was created on the website.
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
             gh release create "$GITHUB_REF_NAME" --draft --prerelease --verify-tag \
               --title "Kartenbogen für Android ${GITHUB_REF_NAME#android-v}" --notes "Installation: siehe README."
-          gh release upload "$GITHUB_REF_NAME" unsigned.apk pictures.zip --clobber
+          gh release upload "$GITHUB_REF_NAME" release/*.apk --clobber
