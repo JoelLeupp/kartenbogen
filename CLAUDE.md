@@ -9,7 +9,8 @@
 - Write JSON to a temporary file, then replace the target atomically.
 - Run detection and export in worker threads. The window must stay responsive.
 - The app makes no network requests.
-- Never commit real artwork or scans. Tests generate their own images.
+- Never commit original scans or cropped cards. The only pictures of real artwork are the
+  screen-size mockups in doc/entwuerfe/, approved by the owner. Tests generate their own images.
 - Before each commit run: uv run ruff check . && uv run pytest
 - Work on one step of doc/PLAN.md at a time. Update its status when its check passes.
 - Record new decisions in doc/ENTSCHEIDUNGEN.md, in German.

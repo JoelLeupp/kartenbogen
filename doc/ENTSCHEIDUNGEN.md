@@ -29,7 +29,7 @@ Stand: 25. Dezember 2026. Technische Einzelheiten stehen im [Umsetzungsplan](PLA
 | Kartenerkennung | Schattenlinie an der Oberkante suchen | Weisse Karten auf weissem Grund; im Versuch 36 von 38 erkannt |
 | Anordnung | Nur durchgehende Schnitte (Guillotine-Prinzip) | Bogen lässt sich mit der Schneidemaschine zerteilen |
 | Lizenz | MIT | Einfach und offen |
-| Originalkunst | Kommt nie ins Repository | Das Repository ist öffentlich |
+| Originalkunst | Original-Scans kommen nie ins Repository, nur Entwurfsbilder in Bildschirmauflösung | Das Repository ist öffentlich |
 
 ## Noch offen
 

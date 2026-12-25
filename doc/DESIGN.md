@@ -2,6 +2,8 @@
 
 Entschieden am 25.12.2026. Aufbau: Werkbank, also alles in einem Fenster. Stil: ruhig und natürlich, mit Waldgrün, weichen Ecken und Gelb als Akzent.
 
+Bilder aller Entwürfe: [ENTWUERFE.md](ENTWUERFE.md).
+
 Die Masse stammen aus dem Entwurf mit 1280 × 800 px. Sie sind Richtwerte in logischen Pixeln.
 
 ## Farben

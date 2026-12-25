@@ -20,6 +20,7 @@ Alles läuft lokal auf Linux, Windows und Mac. Bilder und Angaben liegen als nor
 - [Umsetzungsplan](doc/PLAN.md)
 - [Entscheidungen](doc/ENTSCHEIDUNGEN.md)
 - [Design der Oberfläche](doc/DESIGN.md)
+- [Entwürfe der Oberfläche](doc/ENTWUERFE.md)
 
 ## Lizenz
 
