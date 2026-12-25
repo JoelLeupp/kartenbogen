@@ -174,7 +174,7 @@ Claude Code arbeitet die Schritte der Reihe nach ab. Ein Schritt ist fertig, wen
 | 5. Karten und Labels | Vorschaubilder, Mehrfachauswahl, Labels, Gruppen und Filter | 20 Karten erhalten in einem Schritt ein Label; 500 Karten scrollen flüssig | Erledigt, flüssiges Scrollen mit 500 Karten noch auf einem echten Gerät prüfen |
 | 6. Bogen berechnen | Anordnung, Füllen, Stückzahlen, Schnittfolge | Alle Zahlen der Tabelle oben werden ohne Abstand und Beschnitt erreicht; keine Karte überlappt oder liegt im Druckerrand | Erledigt |
 | 7. Vorschau und PDF | Vorschau, Schnittmarken, Linien, Beschnitt, Schnittplan | Seite und Karten stimmen im PDF auf 0,1 mm; ein Testdruck wurde nachgemessen | PDF geprüft, Testdruck fehlt noch |
-| 8. Pakete und Anleitung | Setup-Datei, DMG, AppImage, deutsches README mit Bildern | Installation und Start klappen auf je einem frischen System | Pakete in Arbeit, Test auf frischen Systemen fehlt noch |
+| 8. Pakete und Anleitung | Setup-Datei, DMG, AppImage, deutsches README mit Bildern | Installation und Start klappen auf je einem frischen System | Pakete für Linux, Windows und Apple Silicon gebaut und mit Selbsttest geprüft, Mac mit Intel offen, Test auf echten Geräten fehlt noch |
 
 Die Beispielscans bleiben lokal und ausserhalb des Repositorys. Den Pfad dazu liest der Test aus der Umgebungsvariable `KARTENBOGEN_SAMPLES`; fehlt sie, wird dieser eine Test übersprungen.
 
