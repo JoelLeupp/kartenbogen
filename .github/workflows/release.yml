@@ -18,7 +18,7 @@ jobs:
         include:
           - { os: ubuntu-22.04, name: Linux }
           - { os: windows-latest, name: Windows }
-          - { os: macos-15, name: Mac-AppleSilicon }
+          - { os: macos-latest, name: Mac-AppleSilicon }
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
