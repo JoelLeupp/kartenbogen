@@ -1,9 +1,11 @@
 """Steps that connect storage and image processing. Safe to run in a worker thread."""
 
+import io
 import logging
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 from kartenbogen.core.geometry import effective_dpi
 from kartenbogen.core.models import Card, CardSource, PageStatus, Scan, ScanPage
@@ -11,7 +13,7 @@ from kartenbogen.imaging.crop import card_size_mm, crop_card, encode_png, make_t
 from kartenbogen.imaging.detect import detect_cards
 from kartenbogen.imaging.load import PageImage, load_page, page_count
 from kartenbogen.storage.files import write_bytes_atomic
-from kartenbogen.storage.library import Library
+from kartenbogen.storage.library import THUMBNAILS, Library
 
 log = logging.getLogger(__name__)
 
@@ -48,7 +50,10 @@ def import_scan(library: Library, path: Path) -> tuple[Scan, bool]:
     try:
         stored = library.scan_path(scan)
         for index in range(page_count(stored)):
-            scan.pages.append(analyse_page(library, load_page(stored, index), index))
+            image = load_page(stored, index)
+            page = analyse_page(library, image, index)
+            scan.pages.append(page)
+            _save_page_picture(page_picture(library, scan, page), image.pixels)
     except Exception:
         library.discard_original(scan)
         raise
@@ -80,6 +85,36 @@ def save_page(library: Library, scan: Scan, page: ScanPage, pixels: np.ndarray) 
     page.status = PageStatus.DONE
     library.save_scan(scan)
     return cards
+
+
+def turn_card(library: Library, card: Card, quarter_turns: int) -> None:
+    """Turn a saved card clockwise by quarter turns, without loss."""
+    with Image.open(library.image_path(card)) as image:
+        pixels = np.asarray(image.convert("RGB"))
+    turned = np.ascontiguousarray(np.rot90(pixels, -quarter_turns % 4))
+    size = card.size_mm[::-1] if quarter_turns % 2 else card.size_mm
+    card_format = library.format_by_id(card.format_id) or library.ensure_format(*size)
+    library.replace_image(card, encode_png(turned, card.dpi), card_format, size, card.dpi)
+    thumbnail(library, card)
+    scan = library.scans.get(card.source.scan_id) if card.source else None
+    for page in scan.pages if scan else []:
+        for frame in page.frames:
+            if frame.card_id == card.id:
+                frame.quarter_turns = (frame.quarter_turns + quarter_turns) % 4
+                library.save_scan(scan)
+
+
+def page_picture(library: Library, scan: Scan, page: ScanPage) -> Path:
+    """Path of the small picture of a scanned page."""
+    return library.root / THUMBNAILS / f"scan-{scan.id}-{page.index}.jpg"
+
+
+def _save_page_picture(path: Path, pixels: np.ndarray) -> None:
+    small = Image.fromarray(pixels)
+    small.thumbnail((200, 200))
+    stream = io.BytesIO()
+    small.save(stream, "JPEG", quality=85)
+    write_bytes_atomic(path, stream.getvalue())
 
 
 def thumbnail(library: Library, card: Card) -> Path:

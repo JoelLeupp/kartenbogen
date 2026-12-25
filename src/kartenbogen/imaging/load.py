@@ -2,6 +2,7 @@
 
 import io
 import logging
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -21,6 +22,10 @@ FALLBACK_DPI = 300.0
 _COMMON_DPI = (150, 200, 240, 300, 400, 600, 800, 1200)
 _SCANNER_WIDTHS_MM = (210.0, 215.9, 297.0)
 _SRGB = ImageCms.createProfile("sRGB")
+
+
+# PDFium must not be used by two threads at the same time.
+PDFIUM_LOCK = threading.Lock()
 
 
 class ScanError(Exception):
@@ -61,7 +66,8 @@ def page_count(path: Path) -> int:
 def load_page(path: Path, index: int = 0) -> PageImage:
     try:
         if path.suffix.lower() == ".pdf":
-            image, stated = _load_pdf_page(path, index)
+            with PDFIUM_LOCK:
+                image, stated = _load_pdf_page(path, index)
         else:
             image, stated = _load_image(path, index)
         pixels = np.asarray(to_srgb(image))

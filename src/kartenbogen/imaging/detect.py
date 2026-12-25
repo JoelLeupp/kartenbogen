@@ -95,10 +95,11 @@ def _slope_scores(mask: np.ndarray, slopes: np.ndarray) -> np.ndarray:
     pad = math.ceil(np.abs(slopes).max() * width) + 1
     padded = np.pad(profile, ((0, 0), (pad, pad)))
     scores = np.zeros((len(slopes), height), np.float32)
-    for i, slope in enumerate(slopes):
-        for strip, center in enumerate(centers):
-            start = pad + round(slope * center)
-            scores[i] += padded[strip, start : start + height]
+    # One step per strip for all slopes: few large operations keep the window
+    # responsive while this runs in a worker thread.
+    for strip, center in enumerate(centers):
+        starts = pad + np.round(slopes * center).astype(int)
+        scores += np.lib.stride_tricks.sliding_window_view(padded[strip], height)[starts]
     return scores
 
 

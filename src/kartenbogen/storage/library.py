@@ -145,7 +145,13 @@ class Library:
         return self.root / ORIGINALS / scan.file
 
     def find_scan(self, sha256: str) -> Scan | None:
-        return next((s for s in self.scans.values() if s.sha256 == sha256), None)
+        return next((s for s in list(self.scans.values()) if s.sha256 == sha256), None)
+
+    def knows_file(self, path: Path) -> bool:
+        try:
+            return self.find_scan(sha256_of(path)) is not None
+        except OSError:
+            return False
 
     def add_original(self, source: Path) -> tuple[Scan, bool]:
         """Copy a file into the library. Returns the scan and whether it is new."""
