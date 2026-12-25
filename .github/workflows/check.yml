@@ -3,8 +3,8 @@ name: Check
 on:
   push:
     branches: [main]
-    # Texts and pictures do not need the scarce Mac runners.
-    paths-ignore: ["doc/**", "*.md"]
+    # The Mac runners are scarce. Do not use them for texts and the phone version.
+    paths-ignore: ["doc/**", "*.md", "mobile/**", ".github/workflows/android.yml"]
   pull_request:
 
 permissions:
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env:
