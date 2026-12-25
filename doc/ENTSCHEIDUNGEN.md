@@ -28,6 +28,13 @@ Stand: 25. Dezember 2026. Technische Einzelheiten stehen im [Umsetzungsplan](PLA
 | Datenhaltung | PNG plus JSON-Datei pro Karte | Lesbar, leicht zu sichern, keine Datenbank |
 | Kartenerkennung | Schattenlinie an der Oberkante suchen | Weisse Karten auf weissem Grund; im Versuch 36 von 38 erkannt |
 | Anordnung | Nur durchgehende Schnitte (Guillotine-Prinzip) | Bogen lässt sich mit der Schneidemaschine zerteilen |
+| Eingangsordner | Alle zwei Sekunden nachsehen statt überwachen | Klappt auch auf Netzlaufwerken; halb kopierte Dateien werden abgewartet |
+| Dateien im Eingangsordner | Bleiben liegen, die App kopiert sie nach `originale` | Die App löscht nie einen Scan |
+| Gelöschte Karten | Kommen in den Ordner `papierkorb` | Versehen lassen sich rückgängig machen |
+| Unsichere Rahmen | Mit Fragezeichen vorschlagen, nie von selbst speichern | Automatik ist nur Vorarbeit |
+| Bogen füllen | Zuerst alle gewählten Karten gleich oft, dann möglichst viel Fläche | Sonst würde nur das dichteste Format gedruckt |
+| Beschnitt | Bildrand spiegeln | Neben der Karte zeigt der Scan nur den Scannerdeckel |
+| Pakete | Setup, DMG und AppImage, ohne Signatur, zuerst als Entwurf eines Releases | Veröffentlicht wird erst nach einem Test |
 | Lizenz | MIT | Einfach und offen |
 | Originalkunst | Original-Scans kommen nie ins Repository, nur Entwurfsbilder in Bildschirmauflösung | Das Repository ist öffentlich |
 
