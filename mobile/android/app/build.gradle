@@ -1,0 +1,54 @@
+import groovy.json.JsonSlurper
+
+plugins {
+    id "com.android.application"
+}
+
+def web = file("../../dist")
+def webVersion = new JsonSlurper().parse(file("../../package.json")).version
+def numbers = webVersion.tokenize(".").collect { it as int }
+
+android {
+    namespace = "ch.kartenbogen.app"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "ch.kartenbogen.app"
+        minSdk = 29
+        targetSdk = 36
+        versionCode = numbers[0] * 10000 + numbers[1] * 100 + numbers[2]
+        versionName = webVersion
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    buildTypes {
+        release {
+            minifyEnabled = false
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    sourceSets {
+        main {
+            assets.srcDir layout.buildDirectory.dir("web")
+        }
+    }
+}
+
+// The web app is built by npm and packed below assets/app.
+def copyWeb = tasks.register("copyWeb", Copy) {
+    from web
+    into layout.buildDirectory.dir("web/app")
+    doFirst {
+        if (!web.exists()) throw new GradleException("Run npm run build in mobile/ first.")
+    }
+}
+tasks.named("preBuild") { dependsOn copyWeb }
+
+dependencies {
+    implementation "androidx.core:core:1.16.0"
+    implementation "androidx.webkit:webkit:1.14.0"
+    androidTestImplementation "androidx.test.ext:junit:1.2.1"
+    androidTestImplementation "androidx.test:runner:1.6.2"
+}

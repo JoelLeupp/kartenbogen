@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kartenbogen</string>
+    <string name="web_view_too_old">Diese App braucht eine neuere Version von «Android System WebView». Bitte aktualisiere sie im Play Store.</string>
+</resources>

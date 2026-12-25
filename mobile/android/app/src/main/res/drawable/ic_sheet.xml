@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same picture as src/kartenbogen/ui/icons/app.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="432"
+    android:viewportHeight="432">
+    <group android:translateX="88" android:translateY="88">
+        <path android:fillColor="#FFFFFF" android:pathData="M58,44h140v168h-140z" />
+        <path android:fillColor="#F2C14E" android:pathData="M72,60h32v136h-32z" />
+        <path android:fillColor="#C85F12" android:pathData="M112,60h72v64h-72z" />
+        <path android:fillColor="#9DB79F" android:pathData="M112,132h72v64h-72z" />
+    </group>
+</vector>
