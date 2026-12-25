@@ -18,13 +18,10 @@ jobs:
         include:
           - { os: ubuntu-22.04, name: Linux }
           - { os: windows-latest, name: Windows }
-          - { os: macos-latest, name: Mac-AppleSilicon }
-          - { os: macos-15-intel, name: Mac-Intel }
+          - { os: macos-15, name: Mac-AppleSilicon }
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
-    # The package for older Macs must not hold back the others.
-    continue-on-error: ${{ matrix.name == 'Mac-Intel' }}
     env:
       QT_QPA_PLATFORM: offscreen
     defaults:
@@ -43,10 +40,6 @@ jobs:
             libfontconfig1 libcups2 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
             libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 \
             libxcb-xinerama0 libxcb-xkb1
-      - name: Install qpdf, because pikepdf has no package for this Mac
-        if: matrix.name == 'Mac-Intel'
-        timeout-minutes: 25
-        run: brew install qpdf
       - run: uv sync --locked --group package
       - run: echo "VERSION=$(uv run python -c 'import kartenbogen; print(kartenbogen.__version__)')" >> "$GITHUB_ENV"
       - name: Compare the version with the tag

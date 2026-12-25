@@ -34,7 +34,7 @@ Die Pakete sind nicht kostenpflichtig signiert. Windows und Mac warnen darum bei
 
 Nötig ist macOS 15 oder neuer.
 
-1. Die DMG-Datei herunterladen: `Mac-AppleSilicon` für Macs mit M-Prozessor, `Mac-Intel` für ältere.
+1. Die DMG-Datei herunterladen: `Mac-AppleSilicon`. Sie läuft auf Macs mit M-Prozessor (ab Ende 2020), nicht auf älteren mit Intel-Prozessor.
 2. Öffnen und «Kartenbogen» in den Ordner «Programme» ziehen.
 3. Die App einmal starten und die Warnung schliessen.
 4. Unter «Systemeinstellungen», «Datenschutz & Sicherheit» auf «Dennoch öffnen» klicken.
