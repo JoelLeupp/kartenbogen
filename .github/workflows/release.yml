@@ -23,6 +23,8 @@ jobs:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    # The package for older Macs must not hold back the others.
+    continue-on-error: ${{ matrix.name == 'Mac-Intel' }}
     env:
       QT_QPA_PLATFORM: offscreen
     defaults:
@@ -43,6 +45,7 @@ jobs:
             libxcb-xinerama0 libxcb-xkb1
       - name: Install qpdf, because pikepdf has no package for this Mac
         if: matrix.name == 'Mac-Intel'
+        timeout-minutes: 25
         run: brew install qpdf
       - run: uv sync --locked --group package
       - run: echo "VERSION=$(uv run python -c 'import kartenbogen; print(kartenbogen.__version__)')" >> "$GITHUB_ENV"
